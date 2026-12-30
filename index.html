@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos × The Stratum Villas & Resorts — 提案書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0E100E;
+    --charcoal:#1B1D1B;
+    --charcoal-2:#24261F;
+    --stone:#E7E2D8;
+    --stone-dim:#D8D2C4;
+    --taupe:#9C9184;
+    --moss:#5B6E5C;
+    --brass:#BBA06B;
+    --font-display:'Cormorant Garamond','Shippori Mincho',serif;
+    --font-jp:'Shippori Mincho',serif;
+    --font-body:'Noto Sans JP','Jost',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    background:var(--stone);
+    color:var(--charcoal);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:600px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:11px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--brass);display:inline-block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 80% 10%, rgba(187,160,107,0.08), transparent 45%),
+      linear-gradient(180deg, var(--black) 0%, #121411 70%, var(--charcoal) 100%);
+    color:var(--stone);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(100deg, transparent 0 98px, rgba(231,226,216,0.035) 98px 99px),
+      repeating-linear-gradient(10deg, transparent 0 140px, rgba(187,160,107,0.03) 140px 141px);
+    pointer-events:none;
+  }
+  .hero-top{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:32px;
+  }
+  .brandmark{
+    font-family:var(--font-display);
+    font-size:18px;
+    letter-spacing:.08em;
+    color:var(--stone);
+  }
+  .brandmark span{color:var(--brass);}
+  .lang-toggle{
+    display:flex;
+    border:1px solid rgba(231,226,216,0.25);
+    border-radius:999px;
+    overflow:hidden;
+    font-size:11px;
+    letter-spacing:.15em;
+  }
+  .lang-toggle div{padding:6px 16px;}
+  .lang-toggle .active{background:var(--brass);color:var(--black);}
+
+  .hero-main{
+    position:relative;z-index:2;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:40px 32px;
+    max-width:1180px;
+    margin:0 auto;
+    width:100%;
+  }
+  .hero-tag{
+    font-size:11px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:28px;
+  }
+  .hero-jp{
+    font-family:var(--font-jp);
+    font-weight:500;
+    font-size:clamp(32px,5.2vw,64px);
+    line-height:1.5;
+    letter-spacing:.04em;
+  }
+  .hero-en{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(16px,2vw,24px);
+    color:var(--taupe);
+    margin-top:20px;
+    letter-spacing:.03em;
+  }
+  .hero-sub{
+    margin-top:48px;
+    max-width:520px;
+    font-size:14px;
+    color:#C8C2B5;
+    font-weight:300;
+  }
+  .hero-bottom{
+    position:relative;z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    padding:28px 32px 44px;
+    border-top:1px solid rgba(231,226,216,0.12);
+  }
+  .hero-bottom .scroll{
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);
+  }
+  .hero-pages{
+    display:flex;gap:22px;flex-wrap:wrap;font-size:10px;letter-spacing:.2em;color:var(--taupe);
+  }
+  @media(max-width:700px){
+    .hero-pages{display:none;}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;position:relative;}
+  @media(max-width:700px){ section{padding:80px 0;} }
+
+  .section-head{margin-bottom:72px;}
+  .section-head h2{
+    font-family:var(--font-jp);
+    font-size:clamp(26px,3.6vw,42px);
+    font-weight:500;
+    margin-top:18px;
+    letter-spacing:.03em;
+  }
+  .section-head .en{
+    font-family:var(--font-display);
+    font-style:italic;
+    color:var(--taupe);
+    font-size:clamp(14px,1.6vw,18px);
+    margin-top:10px;
+    display:block;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{background:var(--stone);}
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  @media(max-width:800px){ .understand-grid{grid-template-columns:1fr;} }
+  .understand-quote{
+    font-family:var(--font-jp);
+    font-size:clamp(20px,2.6vw,26px);
+    line-height:2;
+    font-weight:500;
+    color:var(--black);
+    border-left:2px solid var(--brass);
+    padding-left:28px;
+  }
+  .understand-points{display:flex;flex-direction:column;gap:30px;}
+  .u-item{display:flex;gap:20px;}
+  .u-num{
+    font-family:var(--font-display);
+    font-size:22px;color:var(--brass);min-width:34px;
+  }
+  .u-text p{font-size:14px;color:#454339;font-weight:300;}
+  .u-text h4{
+    font-size:15px;font-weight:500;letter-spacing:.04em;margin-bottom:8px;color:var(--charcoal-2);
+  }
+
+  /* ---------- VALUES ---------- */
+  .values{background:var(--black);color:var(--stone);}
+  .values .section-head .en{color:#8f8a7e;}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(231,226,216,0.12);
+    border:1px solid rgba(231,226,216,0.12);
+  }
+  @media(max-width:900px){ .value-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .value-grid{grid-template-columns:1fr;} }
+  .value-card{
+    background:var(--black);
+    padding:44px 32px;
+    min-height:260px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:background .4s ease;
+  }
+  .value-card:hover{background:#141611;}
+  .value-card .vc-num{
+    font-family:var(--font-display);
+    font-size:13px;letter-spacing:.2em;color:var(--brass);
+  }
+  .value-card h3{
+    font-family:var(--font-jp);
+    font-size:19px;font-weight:500;margin:22px 0 12px;letter-spacing:.02em;
+  }
+  .value-card p{font-size:13px;color:#A8A295;font-weight:300;}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--stone);}
+  .timeline{position:relative;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:0;bottom:0;left:18px;
+    width:1px;
+    background:linear-gradient(var(--brass),var(--taupe));
+  }
+  @media(max-width:600px){ .timeline::before{left:12px;} }
+  .t-item{
+    position:relative;
+    padding:0 0 60px 60px;
+  }
+  @media(max-width:600px){ .t-item{padding-left:42px;padding-bottom:46px;} }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:11px;top:4px;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--stone);
+    border:2px solid var(--brass);
+  }
+  @media(max-width:600px){ .t-item::before{left:5px;} }
+  .t-phase{
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--moss);margin-bottom:8px;
+  }
+  .t-item h3{
+    font-family:var(--font-jp);
+    font-size:20px;font-weight:500;margin-bottom:10px;
+  }
+  .t-item p{font-size:13.5px;color:#4C4A40;font-weight:300;max-width:560px;}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:linear-gradient(180deg,var(--charcoal) 0%, var(--black) 100%);
+    color:var(--stone);
+    text-align:center;
+  }
+  .closing .section-head{margin-bottom:40px;}
+  .closing .section-head h2{font-size:clamp(28px,4vw,46px);}
+  .closing p.lead{
+    max-width:600px;margin:0 auto 48px;
+    font-size:14px;color:#C2BCAE;font-weight:300;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 46px;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+    transition:all .35s ease;
+  }
+  .cta-btn:hover{background:var(--brass);color:var(--black);}
+  .closing-foot{
+    margin-top:80px;
+    padding-top:30px;
+    border-top:1px solid rgba(231,226,216,0.12);
+    font-size:11px;letter-spacing:.2em;color:#726E63;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+
+  .deco-plan{
+    position:absolute;right:-60px;bottom:-60px;
+    width:260px;height:260px;
+    border:1px solid rgba(231,226,216,0.15);
+    opacity:.5;
+    pointer-events:none;
+  }
+  .deco-plan::before{
+    content:"";position:absolute;inset:40px;
+    border:1px solid rgba(231,226,216,0.15);
+  }
+  @media(max-width:700px){ .deco-plan{display:none;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top wrap" style="padding-left:0;padding-right:0;">
+    <div class="brandmark">THE STRATUM <span>VILLAS &amp; RESORTS</span></div>
+    <div class="lang-toggle"><div class="active">EN</div><div>日本語</div></div>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-tag">Kairos Proposal — Corporate Site Design &amp; Development</div>
+    <h1 class="hero-jp">地層のように、<br>静かに重なる上質がある。</h1>
+    <p class="hero-en">Where silence settles like sediment — a brand built in layers, not noise.</p>
+    <p class="hero-sub">
+      The Stratum Villas &amp; Resorts 様の新設コーポレートサイト制作にあたり、
+      Kairosより企画・デザイン・実装・日英対応までを一貫してご提案いたします。
+    </p>
+  </div>
+
+  <div class="hero-bottom wrap" style="padding-left:0;padding-right:0;">
+    <div class="scroll">Proposal from Kairos / Web Production &amp; Development</div>
+    <div class="hero-pages">
+      <span>TOP</span><span>ABOUT</span><span>PROPERTIES</span><span>COMING SOON</span><span>PHILOSOPHY</span><span>NEWS</span><span>CONTACT</span>
+    </div>
+  </div>
+</header>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Understanding</span>
+      <h2>私たちは、この依頼をこう読み解きました。</h2>
+      <span class="en">A brand that speaks through restraint, not decoration.</span>
+    </div>
+
+    <div class="understand-grid">
+      <div class="understand-quote">
+        「これは“会社紹介サイト”ではなく、<br>
+        静けさと佇まいそのものを<br>
+        体験させるメディアである。」
+      </div>
+
+      <div class="understand-points">
+        <div class="u-item">
+          <div class="u-num">01</div>
+          <div class="u-text">
+            <h4>テンプレート感の排除</h4>
+            <p>AMAN、One&Only、Six Sensesのような海外ラグジュアリーブランドが持つ「余白の贅沢さ」は、装飾を増やすことでは再現できません。情報量を削ぎ落とし、写真とタイポグラフィの呼吸だけで世界観を語る設計が必要だと理解しています。</p>
+          </div>
+        </div>
+        <div class="u-item">
+          <div class="u-num">02</div>
+          <div class="u-text">
+            <h4>日英2言語は“翻訳”ではなく“設計”</h4>
+            <p>単に日本語ページを英訳するのではなく、国内外の事業関係者・宿泊客双方に同じ格の体験を届けるため、言語ごとに最適なタイポグラフィとレイアウト密度を設計する必要があります。</p>
+          </div>
+        </div>
+        <div class="u-item">
+          <div class="u-num">03</div>
+          <div class="u-text">
+            <h4>拡張を前提とした情報設計</h4>
+            <p>現在運営中の施設だけでなく、COMING SOONで今後開業する施設、NEWSでの情報発信など、複数施設・長期展開を見据えたCMS構造があらかじめ必要です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--brass);">What We Provide</span>
+      <h2>Kairosが提供できる価値</h2>
+      <span class="en">Five commitments for a brand that will be judged on restraint.</span>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="vc-num">01</div>
+        <h3>ブランド世界観からの逆算設計</h3>
+        <p>AMAN・Six Sensesクラスを参考に、石・自然素材・静寂を想起させるトーン＆マナーをまず定義し、そこから構成・写真の見せ方・余白量を逆算して設計します。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num">02</div>
+        <h3>日英バイリンガル実装</h3>
+        <p>言語切替時にレイアウト崩れが起きないよう、日本語・英語それぞれに最適化した組版ルールを設計。将来の多言語追加にも対応できる構造で構築します。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num">03</div>
+        <h3>運用を見据えたCMS構築</h3>
+        <p>OUR PROPERTIES／COMING SOON／NEWSなど、今後増えていく施設情報・お知らせをご担当者様自身で安全に更新できるCMS管理画面を実装します。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num">04</div>
+        <h3>写真・映像を主役にした構成</h3>
+        <p>実際の施設写真をお預かりした後、トリミング・余白・スクロール演出を含めて「見せ方」を設計。写真が多少少なくても上質に魅せるレイアウトを用意します。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num">05</div>
+        <h3>予算内での最適な制作範囲設計</h3>
+        <p>ご提示の20〜40万円という予算の中で、デザインの質を落とさず実現できるページ構成・機能範囲をあらかじめ整理し、見積もり時に明確にご提示します。</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num">06</div>
+        <h3>公開後の伴走</h3>
+        <p>今後の施設拡大・新規開発に合わせたページ追加や軽微な修正、保守対応についても継続してご相談いただける体制を用意しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>進め方・スケジュールイメージ</h2>
+      <span class="en">A quiet, deliberate production flow — not a rushed build.</span>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-phase">Week 1–2</div>
+        <h3>ヒアリング &amp; ブランド定義</h3>
+        <p>会社理念・運営施設の方向性・ターゲット（国内外）を伺い、トーン＆マナー、カラー、タイポグラフィの方向性を固めます。参考サイトの分析もこの段階で共有します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-phase">Week 3–4</div>
+        <h3>サイト構成 &amp; デザイン制作</h3>
+        <p>TOP／ABOUT／OUR PROPERTIES／COMING SOON／PHILOSOPHY／NEWS／CONTACTの構成案を確定し、TOPページから順にデザインカンプをご確認いただきます。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-phase">Week 5–6</div>
+        <h3>実装 &amp; 日英対応 &amp; CMS構築</h3>
+        <p>レスポンシブ実装、言語切替機能、お問い合わせフォーム、施設情報・ニュースを更新できるCMS管理画面を構築します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-phase">Week 7</div>
+        <h3>確認 &amp; 調整</h3>
+        <p>実機・実ブラウザでの表示確認、文言・写真の最終調整、公開前のテストを行います。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-phase">Week 8</div>
+        <h3>公開 &amp; 運用レクチャー</h3>
+        <p>ドメイン・サーバーへの公開作業を行い、CMSの更新方法をご担当者様にレクチャーいたします。公開後の保守・追加開発もご相談可能です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--brass);justify-content:center;">Next Step</span>
+      <h2>次の一歩は、静かな対話から。</h2>
+    </div>
+    <p class="lead">
+      貴社が目指す「静寂・自然・建築美」という世界観を、
+      私たちは装飾ではなく設計で表現します。
+      まずは詳細のヒアリングと、簡単なTOPページのデザインイメージをご用意し、
+      ご提案させてください。
+    </p>
+    <a href="#" class="cta-btn">Kairos へ相談する</a>
+
+    <div class="closing-foot wrap" style="padding:0;">
+      <div>Kairos — Web Production &amp; Systems Development</div>
+      <div>Proposal for The Stratum Villas &amp; Resorts Co., Ltd.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
